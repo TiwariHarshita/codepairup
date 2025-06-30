@@ -1,34 +1,30 @@
-import express from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import connectDB from "./config/db.js";
-import authRoutes from "./routes/authRoutes.js";
-import userRoutes from "./routes/userRoutes.js"; 
+import express from 'express';
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import authRoutes from './routes/authRoutes.js';
 
 dotenv.config();
+
 const app = express();
 
 
-const allowedOrigin = "http://localhost:5173"; // Frontend dev origin
+const allowedOrigins = ["http://localhost:5173"]; // or your frontend URL
 
 app.use(cors({
-  origin: allowedOrigin,
-  credentials: true, // Important if you're using cookies or secure tokens
+  origin: allowedOrigins,
+  credentials: true
 }));
-
 app.use(express.json());
 
-// Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
+mongoose.connect(process.env.MONGO_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+}).then(() => console.log('MongoDB connected'))
+  .catch((err) => console.error('MongoDB connection error:', err));
 
-app.get("/", (req, res) => {
-  res.send("CodePairUp backend running ✅");
-});
+app.use('/api/auth', authRoutes);
 
-// Start
-connectDB().then(() => {
-  app.listen(process.env.PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${process.env.PORT}`);
-  });
-});
+const PORT = process.env.PORT || 5005;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+

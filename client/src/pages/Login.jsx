@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
 import { signInWithPopup } from "firebase/auth";
-import { auth, googleProvider } from "../firebase"; // ✅ configure this
+import { auth, googleProvider } from "../firebase";
 import API from "../services/api";
-import "../style/Login.css"; // ✅ external CSS
+import "../style/Login.css";
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -19,8 +19,8 @@ const Login = () => {
     e.preventDefault();
     try {
       const res = await API.post("/auth/login", form);
-      login(res.data, res.data.token);  // logs in
-navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");  // redirects
+      login(res.data, res.data.token);
+      navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
     } catch (err) {
       toast.error("Invalid credentials");
     }
@@ -29,16 +29,20 @@ navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");  // re
   const handleGoogleLogin = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      const { email, displayName } = result.user;
-      // Send to backend to login or register
+      const { email, displayName, photoURL } = result.user;
+
       const res = await API.post("/auth/google-login", {
         email,
         name: displayName,
+        avatar: photoURL,
       });
+
       login(res.data, res.data.token);
+
       toast.success("Logged in with Google!");
-      navigate("/dashboard");
+      navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
     } catch (err) {
+      console.error(err);
       toast.error("Google login failed");
     }
   };

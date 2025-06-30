@@ -6,7 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import MatchPage from "./pages/MatchPage";
 import Room from "./pages/Room";
 import Leaderboard from "./pages/Leaderboard";
-import Onboarding from "./components/onboardingform"; // ✅ Import this
+import Onboarding from "./components/onboardingform";
 import { useAuth } from "./context/AuthContext";
 
 const App = () => {
@@ -15,7 +15,7 @@ const App = () => {
   if (loading) return <p className="text-center mt-20">Loading...</p>;
 
   return (
-    <Router>
+    <Router key={user?.isProfileComplete}>
       <Routes>
         <Route
           path="/"
@@ -29,11 +29,23 @@ const App = () => {
         />
         <Route
           path="/login"
-          element={!user ? <Login /> : (user.isProfileComplete ? <Navigate to="/dashboard" /> : <Navigate to="/onboarding" />)}
+          element={
+            !user
+              ? <Login />
+              : user.isProfileComplete
+              ? <Navigate to="/dashboard" />
+              : <Navigate to="/onboarding" />
+          }
         />
         <Route
           path="/register"
-          element={!user ? <Register /> : (user.isProfileComplete ? <Navigate to="/dashboard" /> : <Navigate to="/onboarding" />)}
+          element={
+            !user
+              ? <Register />
+              : user.isProfileComplete
+              ? <Navigate to="/dashboard" />
+              : <Navigate to="/onboarding" />
+          }
         />
         <Route
           path="/onboarding"
@@ -41,7 +53,13 @@ const App = () => {
         />
         <Route
           path="/dashboard"
-          element={user ? (user.isProfileComplete ? <Dashboard /> : <Navigate to="/onboarding" />) : <Navigate to="/login" />}
+          element={
+            user
+              ? user.isProfileComplete
+                ? <Dashboard />
+                : <Navigate to="/onboarding" />
+              : <Navigate to="/login" />
+          }
         />
         <Route
           path="/match"
