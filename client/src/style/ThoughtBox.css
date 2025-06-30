@@ -1,0 +1,103 @@
+.thoughtbox-container {
+  background: linear-gradient(to bottom right, #fef9c3, #fed7aa);
+  border: 1px solid rgba(254, 240, 138, 0.5);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.thoughtbox-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.thoughtbox-icon-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(to right, #facc15, #fb923c);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-white {
+  color: white;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-white.small {
+  width: 1rem;
+  height: 1rem;
+}
+
+.thoughtbox-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.thoughtbox-subtext {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.thoughtbox-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.thoughtbox-textarea {
+  width: 100%;
+  height: 6rem;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid #fef08a;
+  border-radius: 0.75rem;
+  resize: none;
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.thoughtbox-textarea::placeholder {
+  color: #6b7280;
+}
+
+.thoughtbox-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.thoughtbox-charcount {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.thoughtbox-submit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(to right, #facc15, #fb923c);
+  color: white;
+  font-weight: 500;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: background 0.2s ease;
+}
+
+.thoughtbox-submit:hover:enabled {
+  background: linear-gradient(to right, #eab308, #f97316);
+}
+
+.thoughtbox-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

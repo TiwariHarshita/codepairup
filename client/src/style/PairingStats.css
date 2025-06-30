@@ -1,0 +1,92 @@
+.pairing-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.stat-icon-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.stat-icon-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: white;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.stat-subtext {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+/* Color Themes */
+.blue {
+  background: linear-gradient(to bottom right, #dbeafe, #e0e7ff);
+}
+
+.blue .stat-icon-circle {
+  background: linear-gradient(to right, #60a5fa, #818cf8);
+}
+
+.blue .stat-value {
+  color: #2563eb;
+}
+
+.green {
+  background: linear-gradient(to bottom right, #d1fae5, #d1fce2);
+}
+
+.green .stat-icon-circle {
+  background: linear-gradient(to right, #34d399, #10b981);
+}
+
+.green .stat-value {
+  color: #059669;
+}
+
+.purple {
+  background: linear-gradient(to bottom right, #ede9fe, #f3e8ff);
+}
+
+.purple .stat-icon-circle {
+  background: linear-gradient(to right, #a78bfa, #c084fc);
+}
+
+.purple .stat-value {
+  color: #8b5cf6;
+}
+
+.amber {
+  background: linear-gradient(to bottom right, #fef3c7, #fef9c3);
+}
+
+.amber .stat-icon-circle {
+  background: linear-gradient(to right, #fbbf24, #facc15);
+}
+
+.amber .stat-value {
+  color: #d97706;
+}

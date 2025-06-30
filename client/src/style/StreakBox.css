@@ -1,0 +1,152 @@
+.streakbox-container {
+  background: linear-gradient(to bottom right, #ffe4e6, #fbcfe8);
+  border: 1px solid rgba(251, 207, 232, 0.5);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.streakbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.streakbox-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.streakbox-icon-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(to right, #fb7185, #ec4899);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-white {
+  color: white;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.streakbox-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.streakbox-subtext {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.streakbox-header-right {
+  text-align: right;
+}
+
+.streakbox-current {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #e11d48;
+}
+
+.streakbox-current-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.streakbox-week {
+  margin-bottom: 1.5rem;
+}
+
+.streakbox-week-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.label-muted {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.streakbox-week-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.streakbox-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.streakbox-circle {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.paired {
+  background: linear-gradient(to right, #fb7185, #ec4899);
+  color: white;
+}
+
+.not-paired {
+  background-color: #e5e7eb;
+  color: #9ca3af;
+}
+
+.streakbox-day-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.streakbox-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.streakbox-card {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.icon-rose {
+  color: #f43f5e;
+  margin: 0 auto 0.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-pink {
+  color: #ec4899;
+  margin: 0 auto 0.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.streakbox-value {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #1f2937;
+}
