@@ -12,16 +12,19 @@ const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  const handleChange = (e) =>
+  const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
   const handleEmailLogin = async (e) => {
     e.preventDefault();
     try {
       const res = await API.post("/auth/login", form);
       login(res.data, res.data.token);
+      toast.success("Logged in successfully!");
       navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
     } catch (err) {
+      console.error(err);
       toast.error("Invalid credentials");
     }
   };
@@ -29,20 +32,18 @@ const Login = () => {
   const handleGoogleLogin = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      const { email, displayName, photoURL } = result.user;
+      const { email, displayName } = result.user;
 
       const res = await API.post("/auth/google-login", {
         email,
         name: displayName,
-        avatar: photoURL,
       });
 
       login(res.data, res.data.token);
-
       toast.success("Logged in with Google!");
       navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
     } catch (err) {
-      console.error(err);
+      console.error("Google login failed:", err);
       toast.error("Google login failed");
     }
   };

@@ -15,7 +15,7 @@ const WelcomeHeader = () => {
   return (
     <div className="welcome-header">
       <h1 className="welcome-title">
-        {getGreeting()}, {user?.name || 'Coder'}! 👋
+        {getGreeting()}, {(user?.name || 'Coder').charAt(0).toUpperCase() + (user?.name || 'Coder').slice(1).toLowerCase()}! 👋
       </h1>
       <p className="welcome-subtext">
         Ready to code with someone awesome today? Let’s make some magic happen.

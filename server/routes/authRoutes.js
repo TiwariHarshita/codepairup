@@ -1,24 +1,31 @@
+// server/routes/authRoutes.js
 import express from 'express';
 import User from '../models/User.js';
 import jwt from 'jsonwebtoken';
+import protect from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-const isProfileComplete = (user) => user.skillLevel && user.language;
+// Helper function to check if profile is complete
+const isProfileComplete = (user) => !!user.skillLevel && !!user.language;
 
-// Google login/signup
+// ✅ 1. Google login/signup
+// server/routes/authRoutes.js
 router.post('/google-login', async (req, res) => {
-  const { name, email, avatar } = req.body;
+  const { name, email } = req.body;
 
   try {
+    if (!email || !name) {
+      return res.status(400).json({ message: "Missing name or email" });
+    }
+
     let user = await User.findOne({ email });
 
     if (!user) {
       user = await User.create({
         name,
         email,
-        avatar,
-        password: '',
+        password: '', // dummy for Google users
         isProfileComplete: false,
       });
     }
@@ -27,28 +34,26 @@ router.post('/google-login', async (req, res) => {
       expiresIn: '7d',
     });
 
-    res.json({
+    return res.json({
       token,
       user: {
         id: user._id,
         name: user.name,
         email: user.email,
-        avatar: user.avatar || '',
-        isProfileComplete: isProfileComplete(user),
+        isProfileComplete: user.isProfileComplete,
       },
     });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: 'Google login failed' });
+    console.error("Google login failed:", err);
+    return res.status(500).json({ message: 'Google login failed' });
   }
 });
 
-// ✅ Profile update (onboarding form submission)
+// ✅ 2. Update user from onboarding form
 router.post('/update-user', async (req, res) => {
   const { formData } = req.body;
 
   try {
-    // Read token from Authorization header
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({ message: "No token provided" });
@@ -56,8 +61,8 @@ router.post('/update-user', async (req, res) => {
 
     const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
     const user = await User.findById(decoded.id);
+
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     Object.assign(user, formData, { isProfileComplete: true });
@@ -69,13 +74,23 @@ router.post('/update-user', async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
-        avatar: user.avatar,
         isProfileComplete: true,
       },
     });
   } catch (err) {
-    console.error(err);
+    console.error("Update failed:", err);
     res.status(400).json({ message: 'Update failed', error: err.message });
+  }
+});
+
+// ✅ 3. Refresh user from token
+router.get('/me', protect, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select('-password');
+    res.status(200).json(user);
+  } catch (err) {
+    console.error("Failed to get user:", err);
+    res.status(500).json({ message: "Failed to get user" });
   }
 });
 

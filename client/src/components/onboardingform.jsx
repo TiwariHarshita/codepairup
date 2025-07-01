@@ -66,8 +66,8 @@ const questions = [
     },
   },
   {
-    label: "Your interests (comma separated)",
-    name: "interests",
+    label: " Tell us a little more...who are you beyond the username?",
+    name: "about",
     type: "text",
     icon: Heart,
     optional: true,
@@ -146,8 +146,10 @@ const UserIntroForm = () => {
       });
 
       localStorage.setItem("user", JSON.stringify(res.data.user));
-      await refreshUserData();
-      navigate("/dashboard");
+      await API.post("/auth/update-user", { formData }); // sends form info
+
+await refreshUserData(); // pulls latest info from backend
+navigate("/dashboard");
     } catch (err) {
       console.error("Failed to save onboarding data", err);
       toast({

@@ -9,10 +9,17 @@ import {
   MessageCircle,
 } from "lucide-react";
 import "../style/Sidebar.css";
+import { useAuth } from "../context/AuthContext"; // ✅ Import useAuth
 
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 const Sidebar = ({ className }) => {
+  const { user } = useAuth(); // ✅ Access user
+
+  const getInitial = (name) => {
+    return name && typeof name === "string" ? name.charAt(0).toUpperCase() : "U";
+  };
+
   const menuItems = [
     { icon: Home, label: "Dashboard", active: true },
     { icon: Code, label: "Pair Now" },
@@ -51,10 +58,10 @@ const Sidebar = ({ className }) => {
       {/* User Profile */}
       <div className="sidebar-user">
         <div className="user-info">
-          <div className="user-avatar">JD</div>
+          <div className="user-avatar">{getInitial(user?.name)}</div>
           <div>
-            <p className="user-name">John Doe</p>
-            <p className="user-role">Level 5 Coder</p>
+            <p className="user-name">{(user?.name || "Coder").toUpperCase()}</p>
+            <p className="user-role">{(user?.skillLevel || "Learner").toUpperCase()}</p>
           </div>
         </div>
         <button className="signout-btn">

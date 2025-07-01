@@ -1,12 +1,19 @@
+// models/User.js
 import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
   name: String,
   email: { type: String, unique: true },
-  avatar: String,
   password: String,
-  skillLevel: String,
-  language: String,
+  skillLevel: {
+    type: String,
+    enum: ['Beginner', 'Intermediate', 'Advanced'],
+    default: null, // ✅ allows skipping during google login
+  },
+  language: {
+    type: String,
+    default: null,
+  },
   interests: [String],
   preferredLanguages: [String],
   isProfileComplete: { type: Boolean, default: false },

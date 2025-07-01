@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-
+import API from '../services/api'; // adjust path if needed
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -25,9 +25,15 @@ export const AuthProvider = ({ children }) => {
   };
 
   const refreshUserData = async () => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) setUser(JSON.parse(storedUser));
+    try {
+      const res = await API.get('/auth/me'); // <-- implement this in backend
+      setUser(res.data);
+      localStorage.setItem('user', JSON.stringify(res.data));
+    } catch (err) {
+      console.error("Failed to refresh user data", err);
+    }
   };
+
 
   return (
     <AuthContext.Provider value={{ user, setUser, login, logout, loading, refreshUserData }}>
