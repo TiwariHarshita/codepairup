@@ -10,12 +10,12 @@ import {
 } from "lucide-react";
 import "../style/Sidebar.css";
 import { useAuth } from "../context/AuthContext"; // ✅ Import useAuth
-
+import { useNavigate } from "react-router-dom";
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 const Sidebar = ({ className }) => {
   const { user } = useAuth(); // ✅ Access user
-
+  const navigate = useNavigate();
   const getInitial = (name) => {
     return name && typeof name === "string" ? name.charAt(0).toUpperCase() : "U";
   };
@@ -42,17 +42,22 @@ const Sidebar = ({ className }) => {
       {/* Navigation */}
       <nav className="sidebar-nav">
         {menuItems.map((item, index) => (
-          <button
-            key={index}
-            className={cn(
-              "sidebar-button",
-              item.active ? "sidebar-button-active" : "sidebar-button-inactive"
-            )}
-          >
-            <item.icon className="icon" />
-            <span className="label">{item.label}</span>
-          </button>
-        ))}
+  <button
+    key={index}
+    className={cn(
+      "sidebar-button",
+      item.active ? "sidebar-button-active" : "sidebar-button-inactive"
+    )}
+    onClick={() => {
+      if (item.label === "Pair Now") navigate("/pair");
+      else if (item.label === "Dashboard") navigate("/dashboard");
+      // you can handle other routes here later like "/messages", "/community" etc.
+    }}
+  >
+    <item.icon className="icon" />
+    <span className="label">{item.label}</span>
+  </button>
+))}
       </nav>
 
       {/* User Profile */}

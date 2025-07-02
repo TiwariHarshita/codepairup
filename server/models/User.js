@@ -2,26 +2,77 @@
 import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
-  name: String,
-  email: { type: String, unique: true },
-  password: String,
+  name: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+
+  email: {
+    type: String,
+    unique: true,
+    required: true,
+    lowercase: true,
+    trim: true,
+  },
+
+  password: {
+    type: String,
+    default: '',
+  },
+
   skillLevel: {
     type: String,
     enum: ['Beginner', 'Intermediate', 'Advanced'],
-    default: null, // ✅ allows skipping during google login
+    default: null, // not required at Google login
   },
+
   language: {
     type: String,
     default: null,
   },
-  interests: [String],
-  preferredLanguages: [String],
-  isProfileComplete: { type: Boolean, default: false },
-  streak: { type: Number, default: 0 },
-  rating: { type: Number, default: 0 },
-  sessionsCompleted: { type: Number, default: 0 },
-  isOnline: { type: Boolean, default: false },
-  lastMatchedUserIds: [String],
-}, { timestamps: true });
+
+  about: {
+  type: [String],
+  default: [],
+},
+
+  preferredLanguages: {
+    type: [String],
+    default: [], // ✅ always an array
+  },
+
+  isProfileComplete: {
+    type: Boolean,
+    default: false,
+  },
+
+  streak: {
+    type: Number,
+    default: 0,
+  },
+
+  rating: {
+    type: Number,
+    default: 0,
+  },
+
+  sessionsCompleted: {
+    type: Number,
+    default: 0,
+  },
+
+  isOnline: {
+    type: Boolean,
+    default: false,
+  },
+
+  lastMatchedUserIds: {
+    type: [String],
+    default: [],
+  },
+}, {
+  timestamps: true,
+});
 
 export default mongoose.model('User', userSchema);

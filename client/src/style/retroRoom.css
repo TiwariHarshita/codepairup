@@ -1,0 +1,120 @@
+/* Retro 80s Theme (roomPageRetro.css) */
+
+:root {
+  --retro-bg: #1a1a2e;
+  --retro-accent: #e94560;
+  --retro-text: #f5f5f5;
+  --retro-subtle: #0f3460;
+  --retro-btn: #53354a;
+  --retro-btn-hover: #903749;
+  --retro-editor-bg: #0f1021;
+}
+
+body {
+  background-color: var(--retro-bg);
+  color: var(--retro-text);
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.room-container {
+  display: flex;
+  height: 100vh;
+  background-color: var(--retro-bg);
+}
+
+.editor-pane {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--retro-editor-bg);
+  border-right: 4px double var(--retro-accent);
+}
+
+.sidebar {
+  flex: 1;
+  padding: 20px;
+  background-color: var(--retro-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--retro-text);
+}
+
+.question h3,
+.chat h3,
+.timer {
+  color: var(--retro-accent);
+  text-shadow: 0 0 5px var(--retro-accent);
+}
+
+.chat-box {
+  height: 200px;
+  overflow-y: auto;
+  background-color: #222;
+  padding: 10px;
+  border: 2px solid var(--retro-accent);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.chat-msg {
+  margin-bottom: 8px;
+}
+
+.chat-msg strong {
+  color: var(--retro-accent);
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--retro-accent);
+  background-color: #111;
+  color: var(--retro-text);
+  border-radius: 4px;
+}
+
+.chat-input button {
+  background-color: var(--retro-btn);
+  color: var(--retro-text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  background-color: var(--retro-btn-hover);
+}
+
+.timer {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.buttons-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  background-color: var(--retro-subtle);
+  border-top: 2px solid var(--retro-accent);
+}
+
+.buttons-bar button {
+  background-color: var(--retro-btn);
+  color: var(--retro-text);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.buttons-bar button:hover {
+  background-color: var(--retro-btn-hover);
+}

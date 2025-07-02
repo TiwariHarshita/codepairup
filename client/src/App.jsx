@@ -62,11 +62,11 @@ const App = () => {
           }
         />
         <Route
-          path="/match"
+          path="/pair"
           element={user ? <MatchPage /> : <Navigate to="/login" />}
         />
         <Route
-          path="/room/:id"
+          path="/room/:roomId"
           element={user ? <Room /> : <Navigate to="/login" />}
         />
         <Route
