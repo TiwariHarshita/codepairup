@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code&display=swap');
+
+/* Base Styling */
+.typing-wrapper {
+  padding: 2rem;
+  max-width: 900px;
+  margin: auto;
+  font-family: 'Fira Code', monospace;
+  background-color: #0a0a0a; /* Even darker */
+  color: #f0f0f0;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.05);
+  min-height: 100vh;
+}
+
+/* Header */
+.typing-header {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #00ffff;
+}
+
+/* Timer */
+.typing-timer {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #ffaa00;
+}
+
+/* Word Display Box */
+.words-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #1b1b1b; /* Lighter gray for contrast */
+  border: 1px solid #333;
+  border-radius: 10px;
+  min-height: 120px;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+}
+
+/* Individual Word */
+.word {
+  font-size: 1.2rem;
+  padding: 3px 6px;
+  border-radius: 4px;
+  display: flex;
+  transition: background 0.2s ease;
+}
+
+/* Per-letter span inside word */
+.letter {
+  color: #888;
+  transition: color 0.2s;
+}
+
+.letter.correct {
+  color: #46b4c0;
+}
+
+.letter.incorrect {
+  color: #ff4c4c;
+}
+
+.word.active {
+  
+  color: #000;
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+.word.completed {
+  color: #555;
+}
+
+/* Typing Input */
+.typing-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.3rem;
+  background-color: #111;
+  color: #f0f0f0;
+  border: 1px solid #444;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.typing-input:focus {
+  border: 1px solid #00ffff;
+}
+
+/* Result Box */
+.result-box {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #ffffff;
+  animation: fadeIn 0.6s ease-in;
+}
+
+.result-box h3 {
+  margin-top: 1rem;
+  color: #00ff88;
+}
+
+/* Animations */
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Disable text selection highlight */
+.words-box, 
+.word, 
+.letter {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Remove input focus glow (if any) */
+.typing-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.leave-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #d9534f;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.leave-btn:hover {
+  background: #c9302c;
+}

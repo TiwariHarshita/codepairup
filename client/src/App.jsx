@@ -7,6 +7,8 @@ import MatchPage from "./pages/MatchPage";
 import Room from "./pages/Room";
 import Leaderboard from "./pages/Leaderboard";
 import Onboarding from "./components/onboardingform";
+import TypingRoom from "./pages/typingMatch"; // ✅ Typing Game Room
+import TypingPair from "./pages/TypingPair";  // ✅ Typing Pairing Page
 import { useAuth } from "./context/AuthContext";
 
 const App = () => {
@@ -68,6 +70,14 @@ const App = () => {
         <Route
           path="/room/:roomId"
           element={user ? <Room /> : <Navigate to="/login" />}
+        />
+        <Route
+          path="/typingspree"
+          element={user ? <TypingPair /> : <Navigate to="/login" />}
+        />
+        <Route
+          path="/typing/:roomId"
+          element={user ? <TypingRoom /> : <Navigate to="/login" />}
         />
         <Route
           path="/leaderboard"

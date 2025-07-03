@@ -25,7 +25,7 @@ const Sidebar = ({ className }) => {
     { icon: Code, label: "Pair Now" },
     { icon: Users, label: "Community" },
     { icon: MessageCircle, label: "Messages" },
-    { icon: Calendar, label: "Schedule" },
+    { icon: Calendar, label: "TypingSpree" },
     { icon: Settings, label: "Settings" },
   ];
 
@@ -51,6 +51,7 @@ const Sidebar = ({ className }) => {
     onClick={() => {
       if (item.label === "Pair Now") navigate("/pair");
       else if (item.label === "Dashboard") navigate("/dashboard");
+      else if (item.label === "TypingSpree") navigate("/typingspree");
       // you can handle other routes here later like "/messages", "/community" etc.
     }}
   >

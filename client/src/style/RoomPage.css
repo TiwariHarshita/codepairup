@@ -32,7 +32,7 @@
 }
 
 .question-box {
-  background: #fff0f4;
+  background: #0e0e0e;
   padding: 1rem;
   border-radius: 6px;
   cursor: pointer;
@@ -162,4 +162,56 @@
 .room-wrapper.dark {
   background-color: #1e1e1e;
   color: white;
+}
+
+.cf-question {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.cf-question h3,
+.cf-question .title {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.cf-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+  border-radius: 12px;
+  min-height: 400px;
+  box-shadow: 0 0 20px #00ffff33;
+}
+
+.cf-message {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.cf-link-btn {
+  background-color: #00ffff;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.cf-link-btn:hover {
+  background-color: #00e0e0;
 }

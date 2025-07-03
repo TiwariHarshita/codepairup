@@ -16,9 +16,9 @@ router.post('/pair', protect, async (req, res) => {
 
     // 🔍 Get online users except current user and previous matches
     const candidates = await User.find({
-      _id: { $ne: currentUserId, $nin: currentUser.lastMatchedUserIds || [] },
-      isOnline: true
-    });
+  _id: { $ne: currentUserId },
+  isOnline: true
+});
 
     if (candidates.length === 0) {
       return res.status(404).json({ message: 'No available matches at the moment' });
@@ -37,7 +37,8 @@ router.post('/pair', protect, async (req, res) => {
       $addToSet: { lastMatchedUserIds: currentUserId }
     });
 
-    const roomId = `${currentUserId}-${match._id}`;
+    const sortedIds = [currentUserId, match._id].sort();
+const roomId = `${sortedIds[0]}-${sortedIds[1]}`;
 
     return res.status(200).json({
       message: 'Match found',
@@ -59,32 +60,59 @@ router.post('/pair', protect, async (req, res) => {
 
 
 // GET /api/match/random-question
-router.get("/random-question", (req, res) => {
-  const sampleQuestions = [
-    {
-      title: "Two Sum",
-      description: "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.",
-    },
-    {
-      title: "Reverse a Linked List",
-      description: "Reverse a singly linked list. Return the head of the reversed list.",
-    },
-    {
-      title: "Valid Parentheses",
-      description: "Determine if the input string is valid. An input string is valid if open brackets are closed by the same type of brackets.",
-    },
-    {
-      title: "Merge Sorted Arrays",
-      description: "You are given two sorted arrays. Merge them into a single sorted array.",
-    },
-    {
-      title: "Find Duplicate Number",
-      description: "Given an array of n+1 integers where each integer is between 1 and n inclusive, find the duplicate number.",
-    },
-  ];
+// GET /api/match/random-question?min=800&max=1200
+// GET /api/match/random-question
 
-  const random = sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)];
-  res.json(random);
+
+router.get("/random-question", async (req, res) => {
+  try {
+    const { min = 800, max = 2000 } = req.query;
+
+    // Step 1: Fetch problem list
+    const problemSetRes = await axios.get("https://codeforces.com/api/problemset.problems");
+    const allProblems = problemSetRes.data.result.problems;
+
+    // Step 2: Filter by difficulty
+    const filtered = allProblems.filter(
+      (q) =>
+        q.rating &&
+        q.rating >= parseInt(min) &&
+        q.rating <= parseInt(max) &&
+        q.contestId &&
+        q.index
+    );
+
+    // Step 3: Pick random
+    const random = filtered[Math.floor(Math.random() * filtered.length)];
+    const contestId = random.contestId;
+    const index = random.index;
+    const url = `https://codeforces.com/problemset/problem/${contestId}/${index}`;
+
+    // Step 4: Scrape actual question page
+    const htmlRes = await axios.get(url, {
+  headers: {
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Cache-Control": "max-age=0"
+  }
 });
+    const $ = cheerio.load(htmlRes.data);
 
+    const title = $(".problem-statement .title").first().text();
+    const statementHtml = $(".problem-statement").html();
+
+    res.json({
+      title,
+      html: statementHtml,
+      url,
+    });
+  } catch (err) {
+    console.error("Codeforces scrape error:", err);
+    res.status(500).json({ message: "Failed to fetch question" });
+  }
+});
 export default router;
