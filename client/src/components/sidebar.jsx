@@ -24,7 +24,7 @@ const Sidebar = ({ className }) => {
     { icon: Home, label: "Dashboard", active: true },
     { icon: Code, label: "Pair Now" },
     { icon: Users, label: "Community" },
-    { icon: MessageCircle, label: "Messages" },
+    { icon: MessageCircle, label: "TogetherCode" },
     { icon: Calendar, label: "TypingSpree" },
     { icon: Settings, label: "Settings" },
   ];
@@ -52,6 +52,7 @@ const Sidebar = ({ className }) => {
       if (item.label === "Pair Now") navigate("/pair");
       else if (item.label === "Dashboard") navigate("/dashboard");
       else if (item.label === "TypingSpree") navigate("/typingspree");
+      else if (item.label === "TogetherCode") navigate("/together");
       // you can handle other routes here later like "/messages", "/community" etc.
     }}
   >

@@ -5,7 +5,7 @@ import protect from '../middleware/authMiddleware.js';
 import axios from 'axios';
 import * as cheerio from 'cheerio'; // ✅ Correct syntax for named exports
 const router = express.Router();
-
+import { pairTogetherRoom } from "../controllers/matchControllers.js";
 // 🔁 POST /api/match/pair
 router.post('/pair', protect, async (req, res) => {
   const currentUserId = req.user.id;
@@ -57,6 +57,7 @@ const roomId = `${sortedIds[0]}-${sortedIds[1]}`;
     return res.status(500).json({ message: 'Pairing failed', error: err.message });
   }
 });
+router.post("/together", protect, pairTogetherRoom); // ✅ Add this line
 
 
 // GET /api/match/random-question

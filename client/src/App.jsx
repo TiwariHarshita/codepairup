@@ -9,7 +9,20 @@ import Leaderboard from "./pages/Leaderboard";
 import Onboarding from "./components/onboardingform";
 import TypingRoom from "./pages/typingMatch"; // ✅ Typing Game Room
 import TypingPair from "./pages/TypingPair";  // ✅ Typing Pairing Page
+import TogetherMatch from "./pages/Together"; // ✅ Coding Pairing Page
+import TogetherRoom from "./pages/TogetherRoom";   // ✅ Collaborative Room
 import { useAuth } from "./context/AuthContext";
+// import { MathJaxContext } from 'better-react-mathjax';
+
+// const config = {
+//   loader: { load: ["[tex]/require", "[tex]/ams"] },
+//   tex: {
+//     packages: { "[+]": ["require", "ams"] },
+//     inlineMath: [['$', '$'], ['\\(', '\\)']],
+//     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+//   },
+// };
+
 
 const App = () => {
   const { user, loading } = useAuth();
@@ -17,6 +30,7 @@ const App = () => {
   if (loading) return <p className="text-center mt-20">Loading...</p>;
 
   return (
+    // <MathJaxContext config={config}>
     <Router key={user?.isProfileComplete}>
       <Routes>
         <Route
@@ -80,11 +94,20 @@ const App = () => {
           element={user ? <TypingRoom /> : <Navigate to="/login" />}
         />
         <Route
+          path="/together"
+          element={user ? <TogetherMatch /> : <Navigate to="/login" />}
+        />
+        <Route
+          path="/together/:roomId"
+          element={user ? <TogetherRoom /> : <Navigate to="/login" />}
+        />
+        <Route
           path="/leaderboard"
           element={user ? <Leaderboard /> : <Navigate to="/login" />}
         />
       </Routes>
     </Router>
+    // </MathJaxContext>
   );
 };
 

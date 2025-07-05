@@ -27,8 +27,15 @@ router.post('/google-login', async (req, res) => {
         email,
         password: '', // dummy for Google users
         isProfileComplete: false,
+        isOnline: true
       });
     }
+    else {
+      // ✅ Update status on login
+      user.isOnline = true;
+      await user.save();
+    }
+
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
       expiresIn: '7d',

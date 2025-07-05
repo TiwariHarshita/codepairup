@@ -11,6 +11,7 @@ import authRoutes from './routes/authRoutes.js';
 import matchRoutes from './routes/matchRoutes.js';
 import judgeRoutes from './routes/judgeRoutes.js';
 import typingRoutes from './routes/typingRoutes.js';
+import togetherRoute from "./routes/togetherRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -22,22 +23,8 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.error("MongoDB connection error:", err));
-
-// Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/match', matchRoutes);
-app.use('/api/judge', judgeRoutes);
-app.use('/api/typing', typingRoutes);
-app.use('/api', wordsRoute);
-
-// Create HTTP Server
+// Attach Socket.IO instance to every request
 const server = http.createServer(app);
-
-// Setup Socket.IO
 const io = new Server(server, {
   cors: {
     origin: "http://localhost:5173",
@@ -46,33 +33,56 @@ const io = new Server(server, {
   },
 });
 
-const typingUsers = {};
+app.use((req, res, next) => {
+  req.io = io;
+  next();
+});
 
+// MongoDB Connection
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.error("MongoDB connection error:", err));
+
+// Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/match', matchRoutes);         // Match & Together routes
+app.use('/api/match', togetherRoute);       // Together pairing logic
+app.use('/api/judge', judgeRoutes);
+app.use('/api/typing', typingRoutes);
+app.use('/api', wordsRoute);
+
+// Typing Match State
+const typingUsers = {}; // { roomId: { userId: { rpm, finished } } }
+
+// Socket.IO Events
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
 
-  // === CODING ROOM EVENTS ===
+  // Join Coding or Typing Room
   socket.on("join-room", ({ roomId, user }) => {
     socket.join(roomId);
     console.log(`${user} joined room ${roomId}`);
   });
 
+  // Collaborative Code Sharing
   socket.on("code-change", ({ roomId, code }) => {
     socket.to(roomId).emit("code-change", code);
   });
 
+  // Chat
   socket.on("chat-message", ({ roomId, message }) => {
-    console.log(`💬 Message from ${message.sender}: ${message.text} in ${roomId}`);
-    io.to(roomId).emit("chat-message", message); // Sends to ALL in room
+    console.log(`💬 ${message.sender}: ${message.text} in ${roomId}`);
+    io.to(roomId).emit("chat-message", message);
   });
 
-  // === TYPING ROOM EVENTS ===
+  // Typing Test Realtime RPM
   socket.on("typing-progress", ({ roomId, userId, rpm }) => {
     if (!typingUsers[roomId]) typingUsers[roomId] = {};
     typingUsers[roomId][userId] = { ...(typingUsers[roomId][userId] || {}), rpm };
     socket.to(roomId).emit("opponent-rpm", { userId, rpm });
   });
 
+  // Typing Finished
   socket.on("typing-finished", ({ roomId, userId, finalRpm }) => {
     if (!typingUsers[roomId]) typingUsers[roomId] = {};
     typingUsers[roomId][userId] = {
