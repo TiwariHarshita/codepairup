@@ -1,10 +1,20 @@
-// routes/typingRoutes.js
-import express from 'express';
-import { v4 as uuidv4 } from 'uuid';
-import User from '../models/User.js';
-import protect from '../middleware/authMiddleware.js';
+// server/routes/typingRoutes.js
+import express from "express";
+import { v4 as uuidv4 } from "uuid";
+import axios from "axios";
+import User from "../models/User.js";
+import protect from "../middleware/authMiddleware.js";
 
 const router = express.Router();
+
+export const sharedWordsMap = new Map(); // roomId => words[]
+export const roomMap = new Map();        // userId => roomId
+const waitingUsers = [];                 // unmatched users queue
+
+const fetchWords = async (count = 50) => {
+  const res = await axios.get(`https://random-word-api.vercel.app/api?words=${count}`);
+  return res.data;
+};
 
 router.post("/pair", protect, async (req, res) => {
   const currentUserId = req.user.id;
@@ -13,32 +23,65 @@ router.post("/pair", protect, async (req, res) => {
     const currentUser = await User.findById(currentUserId);
     if (!currentUser) return res.status(404).json({ message: "User not found" });
 
-    const candidates = await User.find({
-      _id: { $ne: currentUserId },
-      isOnline: true,
-    });
+    // Check if user already has a room
+    if (roomMap.has(currentUserId)) {
+      const existingRoomId = roomMap.get(currentUserId);
+      const words = sharedWordsMap.get(existingRoomId) || [];
 
-    if (candidates.length === 0) {
-      return res.status(404).json({ message: "No typing opponents available" });
+      const opponentEntry = [...roomMap.entries()].find(
+        ([uid, rid]) => uid !== currentUserId && rid === existingRoomId
+      );
+      const opponentId = opponentEntry?.[0];
+      const opponent = opponentId ? await User.findById(opponentId) : null;
+
+      return res.status(200).json({
+        message: "Rejoined existing room",
+        roomId: existingRoomId,
+        matchUser: opponent ? {
+          id: opponent._id,
+          name: opponent.name,
+          language: opponent.language,
+          skillLevel: opponent.skillLevel,
+        } : null,
+        words,
+      });
     }
 
-    const match = candidates[Math.floor(Math.random() * candidates.length)];
+    // Try to pair with someone else
+    const opponent = waitingUsers.find(u => u._id.toString() !== currentUserId);
 
-    const roomId = uuidv4(); // generate random room ID
+    if (opponent) {
+      const roomId = uuidv4();
+      const words = await fetchWords(50);
 
-    return res.status(200).json({
-      message: "Typing match found",
-      matchUser: {
-        id: match._id,
-        name: match.name,
-        email: match.email,
-        language: match.language,
-        skillLevel: match.skillLevel,
-      },
-      roomId,
-    });
+      sharedWordsMap.set(roomId, words);
+      roomMap.set(currentUserId, roomId);
+      roomMap.set(opponent._id.toString(), roomId);
+
+      const idx = waitingUsers.findIndex(u => u._id.toString() === opponent._id.toString());
+      if (idx !== -1) waitingUsers.splice(idx, 1);
+
+      return res.status(200).json({
+        message: "Typing match found",
+        roomId,
+        matchUser: {
+          id: opponent._id,
+          name: opponent.name,
+          language: opponent.language,
+          skillLevel: opponent.skillLevel,
+        },
+        words,
+      });
+    } else {
+      // No match, add to queue
+      if (!waitingUsers.some(u => u._id.toString() === currentUserId)) {
+        waitingUsers.push(currentUser);
+        console.log("⏳ User", currentUser.name, "added to waiting queue");
+      }
+      return res.status(202).json({ message: "Waiting for opponent..." });
+    }
   } catch (err) {
-    console.error("Typing match error:", err);
+    console.error("❌ Match error:", err);
     return res.status(500).json({ message: "Server error" });
   }
 });

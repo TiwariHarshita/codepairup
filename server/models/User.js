@@ -21,6 +21,11 @@ const userSchema = new mongoose.Schema({
     default: '',
   },
 
+  avatar: {
+  type: String,
+  default: "", // optional: fallback/default avatar path
+},
+
   skillLevel: {
     type: String,
     enum: ['Beginner', 'Intermediate', 'Advanced'],

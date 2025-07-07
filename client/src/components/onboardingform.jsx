@@ -24,14 +24,6 @@ const questions = [
     placeholder: "Enter your full name",
   },
   {
-    label: "What's your email?",
-    name: "email",
-    type: "email",
-    icon: Mail,
-    comment: () => `// Email configured successfully ✅`,
-    placeholder: "your.email@example.com",
-  },
-  {
     label: "Your skill level",
     name: "skillLevel",
     type: "select",
@@ -73,6 +65,24 @@ const questions = [
     optional: true,
     comment: () => `const interests = [...yourInterests]; // Compiled! ✨`,
     placeholder: "Web development, AI, Design...",
+  },
+
+  {
+    label: "Choose your avatar",
+    name: "avatar",
+    type: "avatar", 
+    icon: User,
+    comment: () => `// Avatar locked and loaded 🎯`,
+    options: [
+      "/avatars/1.png",
+      "/avatars/2.png",
+      "/avatars/3.png",
+      "/avatars/4.png",
+     "/avatars/5.png",
+      "/avatars/6.png",
+      "/avatars/7.png",
+      "/avatars/8.png"
+    ],
   },
 ];
 
@@ -148,8 +158,8 @@ const UserIntroForm = () => {
       localStorage.setItem("user", JSON.stringify(res.data.user));
       await API.post("/auth/update-user", { formData }); // sends form info
 
-await refreshUserData(); // pulls latest info from backend
-navigate("/dashboard");
+      await refreshUserData(); // pulls latest info from backend
+      navigate("/dashboard");
     } catch (err) {
       console.error("Failed to save onboarding data", err);
       toast({
@@ -229,8 +239,8 @@ navigate("/dashboard");
 
           <div
             className={`question-card ${
-              isTransitioning ? `transitioning slide-${slideDirection}` : ""
-            }`}
+    isTransitioning ? `transitioning slide-${slideDirection}` : ""
+  } ${current.type === "avatar" ? "avatar-layout" : ""}`}
           >
             <div className="question-header">
               <div className="question-icon-container">
@@ -249,32 +259,64 @@ navigate("/dashboard");
             </div>
 
             <div className="input-container">
-              {current.type === "select" ? (
-                <select
-                  name={current.name}
-                  onChange={handleChange}
-                  value={formData[current.name] || ""}
-                  className="form-select"
-                >
-                  <option value="">// Select your level</option>
-                  {current.options.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <input
-                  type={current.type}
-                  name={current.name}
-                  value={formData[current.name] || ""}
-                  onChange={handleChange}
-                  placeholder={current.placeholder}
-                  className="form-input"
-                  required={!current.optional}
-                />
-              )}
-            </div>
+  {current.type === "select" ? (
+    <select
+      name={current.name}
+      onChange={handleChange}
+      value={formData[current.name] || ""}
+      className="form-select"
+    >
+      <option value="">// Select your level</option>
+      {current.options.map((opt) => (
+        <option key={opt} value={opt}>
+          {opt}
+        </option>
+      ))}
+    </select>
+  ) : current.type === "avatar" ? (
+    <div className="avatar-question-layout">
+      <div className="avatar-grid fade-in-grid">
+        {current.options.map((imgSrc, index) => (
+          <div
+            key={index}
+            className={`avatar-option ${formData.avatar === imgSrc ? "selected" : ""}`}
+            onClick={() => setFormData({ ...formData, avatar: imgSrc })}
+            style={{ animationDelay: `${index * 100}ms` }}
+          >
+            <img src={imgSrc} alt={`Avatar ${index + 1}`} className="avatar-img" />
+          </div>
+        ))}
+      </div>
+      <div className="button-container avatar-button-container">
+        <button
+          onClick={handleNext}
+          disabled={isLoading}
+          className="next-button"
+        >
+          {isLoading ? (
+            <>
+              <div className="loading-spinner"></div> processing...
+            </>
+          ) : (
+            <>
+              next() <ChevronRight className="chevron-icon" />
+            </>
+          )}
+        </button>
+      </div>
+    </div>
+  ) : (
+    <input
+      type={current.type}
+      name={current.name}
+      value={formData[current.name] || ""}
+      onChange={handleChange}
+      placeholder={current.placeholder}
+      className="form-input"
+      required={!current.optional}
+    />
+  )}
+</div>
 
             {showComment && current.comment && (
               <div className="comment-display">

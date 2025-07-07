@@ -1,3 +1,5 @@
+// ✅ Final index.js (Backend - Express + Socket.IO)
+
 import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
@@ -5,114 +7,118 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
 
-// Route imports
-import wordsRoute from "./routes/wordsRoute.js";
+// Routes
 import authRoutes from './routes/authRoutes.js';
 import matchRoutes from './routes/matchRoutes.js';
 import judgeRoutes from './routes/judgeRoutes.js';
-import typingRoutes from './routes/typingRoutes.js';
-import togetherRoute from "./routes/togetherRoutes.js";
+import typingRoutes, { sharedWordsMap } from './routes/typingRoutes.js';
+import togetherRoute from './routes/togetherRoutes.js';
+import wordsRoute from './routes/wordsRoute.js';
 
 dotenv.config();
 const app = express();
 
-// Middleware
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: 'http://localhost:5173',
   credentials: true,
 }));
 app.use(express.json());
 
-// Attach Socket.IO instance to every request
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST"],
+    origin: 'http://localhost:5173',
+    methods: ['GET', 'POST'],
     credentials: true,
   },
 });
 
+// Attach io to req
 app.use((req, res, next) => {
   req.io = io;
   next();
 });
 
-// MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.error("MongoDB connection error:", err));
+  .then(() => console.log('✅ MongoDB connected'))
+  .catch((err) => console.error('❌ MongoDB error:', err));
 
-// Routes
+// REST API routes
 app.use('/api/auth', authRoutes);
-app.use('/api/match', matchRoutes);         // Match & Together routes
-app.use('/api/match', togetherRoute);       // Together pairing logic
+app.use('/api/match', matchRoutes);
+app.use('/api/match', togetherRoute);
 app.use('/api/judge', judgeRoutes);
 app.use('/api/typing', typingRoutes);
 app.use('/api', wordsRoute);
 
-// Typing Match State
-const typingUsers = {}; // { roomId: { userId: { rpm, finished } } }
+const typingUsers = {}; // Optional
 
-// Socket.IO Events
-io.on("connection", (socket) => {
-  console.log("User connected:", socket.id);
+// =====================
+// ✅ Socket.IO Events
+// =====================
+io.on('connection', (socket) => {
+  console.log('⚡ New client connected:', socket.id);
 
-  // Join Coding or Typing Room
-  socket.on("join-room", ({ roomId, user }) => {
+  // === Collaborative Room (Coding)
+  socket.on('join-room', ({ roomId, user }) => {
     socket.join(roomId);
-    console.log(`${user} joined room ${roomId}`);
+    console.log(`${user} joined collaborative room: ${roomId}`);
   });
 
-  // Collaborative Code Sharing
-  socket.on("code-change", ({ roomId, code }) => {
-    socket.to(roomId).emit("code-change", code);
+  socket.on('code-change', ({ roomId, code }) => {
+    socket.to(roomId).emit('code-change', code);
   });
 
-  // Chat
-  socket.on("chat-message", ({ roomId, message }) => {
-    console.log(`💬 ${message.sender}: ${message.text} in ${roomId}`);
-    io.to(roomId).emit("chat-message", message);
+  socket.on('chat-message', ({ roomId, message }) => {
+    io.to(roomId).emit('chat-message', message);
   });
 
-  // Typing Test Realtime RPM
-  socket.on("typing-progress", ({ roomId, userId, rpm }) => {
-    if (!typingUsers[roomId]) typingUsers[roomId] = {};
-    typingUsers[roomId][userId] = { ...(typingUsers[roomId][userId] || {}), rpm };
-    socket.to(roomId).emit("opponent-rpm", { userId, rpm });
-  });
+  // === Typing Room ===
+   socket.on("join-typing-room", (roomId) => {
+    socket.join(roomId);
+    console.log(`👤 joined typing room: ${roomId}`);
 
-  // Typing Finished
-  socket.on("typing-finished", ({ roomId, userId, finalRpm }) => {
-    if (!typingUsers[roomId]) typingUsers[roomId] = {};
-    typingUsers[roomId][userId] = {
-      ...(typingUsers[roomId][userId] || {}),
-      rpm: finalRpm,
-      finished: true,
+    let attempts = 0;
+    const maxAttempts = 10;
+
+    const trySendWords = () => {
+      const words = sharedWordsMap.get(roomId);
+      if (words && words.length) {
+        io.to(roomId).emit("shared-words", words);
+        console.log(`✅ Shared words sent to room ${roomId}`);
+      } else if (attempts < maxAttempts) {
+        attempts++;
+        setTimeout(trySendWords, 200);
+      } else {
+        console.warn(`❌ Failed to fetch words for room ${roomId}`);
+      }
     };
 
-    const allFinished = Object.values(typingUsers[roomId]).filter(u => u.finished);
-    if (allFinished.length >= 2) {
-      const entries = Object.entries(typingUsers[roomId]);
-      const winner = entries.reduce((max, curr) =>
-        curr[1].rpm > max[1].rpm ? curr : max
-      );
+    trySendWords();
+  });
 
-      io.to(roomId).emit("typing-result", {
-        winnerId: winner[0],
-        winnerRpm: winner[1].rpm,
-        players: entries.map(([id, data]) => ({ id, rpm: data.rpm })),
-      });
+  socket.on("opponent-input", ({ roomId, input, currentIndex }) => {
+    socket.to(roomId).emit("opponent-input", { input, currentIndex });
+  });
 
-      delete typingUsers[roomId];
+  socket.on("typing-finished", ({ roomId, wpm }) => {
+    socket.to(roomId).emit("opponent-wpm", wpm);
+    socket.to(roomId).emit("opponent-finished");
+  });
+
+  socket.on("disconnecting", () => {
+    const roomId = [...socket.rooms].find(r => r !== socket.id);
+    if (roomId) {
+      socket.to(roomId).emit("opponent-left");
+      console.log(`❌ Disconnected and notified room: ${roomId}`);
     }
   });
 
   socket.on("disconnect", () => {
-    console.log("User disconnected:", socket.id);
+    console.log("❌ Client disconnected:", socket.id);
   });
 });
 
-// Start Server
+
 const PORT = process.env.PORT || 5005;
-server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+server.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));

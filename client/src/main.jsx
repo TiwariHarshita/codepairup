@@ -6,7 +6,7 @@ import { AuthProvider } from "./context/AuthContext"; // ✅ make sure the path 
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <AuthProvider> {/* ✅ this must wrap App */}
+    <AuthProvider> 
       <App />
     </AuthProvider>
   </React.StrictMode>

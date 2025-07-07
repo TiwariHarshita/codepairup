@@ -42,30 +42,36 @@ const Sidebar = ({ className }) => {
       {/* Navigation */}
       <nav className="sidebar-nav">
         {menuItems.map((item, index) => (
-  <button
-    key={index}
-    className={cn(
-      "sidebar-button",
-      item.active ? "sidebar-button-active" : "sidebar-button-inactive"
-    )}
-    onClick={() => {
-      if (item.label === "Pair Now") navigate("/pair");
-      else if (item.label === "Dashboard") navigate("/dashboard");
-      else if (item.label === "TypingSpree") navigate("/typingspree");
-      else if (item.label === "TogetherCode") navigate("/together");
-      // you can handle other routes here later like "/messages", "/community" etc.
-    }}
-  >
-    <item.icon className="icon" />
-    <span className="label">{item.label}</span>
-  </button>
-))}
+          <button
+            key={index}
+            className={cn(
+              "sidebar-button",
+              item.active ? "sidebar-button-active" : "sidebar-button-inactive"
+            )}
+            onClick={() => {
+              if (item.label === "Pair Now") navigate("/pair");
+              else if (item.label === "Dashboard") navigate("/dashboard");
+              else if (item.label === "TypingSpree") navigate("/typingspree");
+              else if (item.label === "TogetherCode") navigate("/together");
+              // you can handle other routes here later like "/messages", "/community" etc.
+            }}
+          >
+            <item.icon className="icon" />
+            <span className="label">{item.label}</span>
+          </button>
+        ))}
       </nav>
 
       {/* User Profile */}
       <div className="sidebar-user">
         <div className="user-info">
-          <div className="user-avatar">{getInitial(user?.name)}</div>
+          <div className="user-avatar">
+            {user?.avatar ? (
+              <img src={user.avatar} alt="User Avatar" className="avatar-image" />
+            ) : (
+              getInitial(user?.name)
+            )}
+          </div>
           <div>
             <p className="user-name">{(user?.name || "Coder").toUpperCase()}</p>
             <p className="user-role">{(user?.skillLevel || "Learner").toUpperCase()}</p>

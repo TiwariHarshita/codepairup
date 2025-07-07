@@ -1,152 +1,124 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code&display=swap');
-
-/* Base Styling */
+/* Overall Layout */
 .typing-wrapper {
-  padding: 2rem;
-  max-width: 900px;
-  margin: auto;
-  font-family: 'Fira Code', monospace;
-  background-color: #0a0a0a; /* Even darker */
-  color: #f0f0f0;
-  border-radius: 12px;
-  box-shadow: 0 0 30px rgba(0, 255, 255, 0.05);
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px;
 }
 
-/* Header */
 .typing-header {
-  font-size: 2rem;
+  font-size: 24px;
   font-weight: bold;
   text-align: center;
-  margin-bottom: 1rem;
-  color: #00ffff;
+  margin-bottom: 10px;
 }
 
-/* Timer */
 .typing-timer {
   text-align: center;
-  font-size: 1.3rem;
-  margin-bottom: 1.5rem;
-  color: #ffaa00;
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 20px;
 }
 
-/* Word Display Box */
+/* Split Layout */
+.split-layout {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+
+/* Half Screen Panels */
+.half-screen {
+  flex: 1;
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.half-screen h2 {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* Word & Letter Display */
 .words-box {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background-color: #1b1b1b; /* Lighter gray for contrast */
-  border: 1px solid #333;
-  border-radius: 10px;
-  min-height: 120px;
-  overflow-y: auto;
-  transition: all 0.3s ease;
+  line-height: 1.8;
+  font-family: monospace;
+  gap: 6px;
+  margin-bottom: 20px;
 }
 
-/* Individual Word */
 .word {
-  font-size: 1.2rem;
-  padding: 3px 6px;
+  padding: 4px 6px;
+  font-size: 16px;
   border-radius: 4px;
-  display: flex;
-  transition: background 0.2s ease;
-}
-
-/* Per-letter span inside word */
-.letter {
-  color: #888;
-  transition: color 0.2s;
-}
-
-.letter.correct {
-  color: #46b4c0;
-}
-
-.letter.incorrect {
-  color: #ff4c4c;
+  display: inline-block;
 }
 
 .word.active {
-  
-  color: #000;
-  font-weight: bold;
-  animation: blink 1s infinite;
+  background-color: #2d2d2d;
+  border-bottom: 2px solid #00bfff;
 }
 
 .word.completed {
-  color: #555;
+  color: #888;
+  text-decoration: line-through;
 }
 
-/* Typing Input */
+.letter {
+  display: inline-block;
+}
+
+.letter.correct {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.letter.incorrect {
+  color: #f44336;
+}
+
+/* Input */
 .typing-input {
   width: 100%;
-  padding: 12px;
-  font-size: 1.3rem;
-  background-color: #111;
+  padding: 10px;
+  font-size: 18px;
+  margin-top: 10px;
+  border: 2px solid #333;
+  border-radius: 6px;
+  background-color: #121212;
   color: #f0f0f0;
-  border: 1px solid #444;
-  border-radius: 8px;
   outline: none;
-  transition: border 0.3s;
 }
 
-.typing-input:focus {
-  border: 1px solid #00ffff;
-}
-
-/* Result Box */
+/* Result */
 .result-box {
-  text-align: center;
-  margin-top: 1.5rem;
-  padding: 1rem;
-  background-color: #1e1e1e;
-  border: 1px solid #333;
-  border-radius: 10px;
-  color: #ffffff;
-  animation: fadeIn 0.6s ease-in;
-}
-
-.result-box h3 {
-  margin-top: 1rem;
-  color: #00ff88;
-}
-
-/* Animations */
-
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-/* Disable text selection highlight */
-.words-box, 
-.word, 
-.letter {
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-}
-
-/* Remove input focus glow (if any) */
-.typing-input:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-.leave-btn {
   margin-top: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Button */
+.leave-btn {
+  display: block;
+  margin: 20px auto 0;
   padding: 10px 20px;
-  background: #d9534f;
-  color: white;
+  background-color: #dc3545;
+  color: #fff;
   font-weight: bold;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background 0.2s;
 }
+
 .leave-btn:hover {
-  background: #c9302c;
+  background-color: #a72e3c;
 }

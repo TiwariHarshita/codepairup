@@ -87,11 +87,11 @@ const App = () => {
         />
         <Route
           path="/typingspree"
-          element={user ? <TypingPair /> : <Navigate to="/login" />}
+          element={user ? <TypingRoom /> : <Navigate to="/login" />}
         />
         <Route
           path="/typing/:roomId"
-          element={user ? <TypingRoom /> : <Navigate to="/login" />}
+          element={user ? <TypingPair /> : <Navigate to="/login" />}
         />
         <Route
           path="/together"
