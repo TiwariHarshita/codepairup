@@ -25,37 +25,37 @@ const TypingRoomPage = () => {
   const [opponentWPM, setOpponentWPM] = useState(null);
   const [finished, setFinished] = useState(false);
 
-useEffect(() => {
-  if (!roomId) return;
+  useEffect(() => {
+    if (!roomId) return;
 
-  socket.emit("join-typing-room", roomId);
+    socket.emit("join-typing-room", roomId);
 
-  const handleWords = (sharedWords) => {
-    console.log("📝 Received shared words:", sharedWords);
-    setWords(sharedWords);
-  };
+    const handleWords = (sharedWords) => {
+      console.log("📝 Received shared words:", sharedWords);
+      setWords(sharedWords);
+    };
 
-  socket.on("shared-words", handleWords);
-  socket.on("opponent-input", ({ input, currentIndex }) => {
-    setOpponentInput(input);
-    setOpponentIndex(currentIndex || 0);
-  });
-  socket.on("opponent-wpm", (wpm) => setOpponentWPM(wpm));
-  socket.on("opponent-finished", () => setFinished(true));
-  socket.on("opponent-left", () => {
-    alert("🚨 Opponent left the room.");
-    setFinished(true);
-    setTimeout(() => navigate("/dashboard"), 3000);
-  });
+    socket.on("shared-words", handleWords);
+    socket.on("opponent-input", ({ input, currentIndex }) => {
+      setOpponentInput(input);
+      setOpponentIndex(currentIndex || 0);
+    });
+    socket.on("opponent-wpm", (wpm) => setOpponentWPM(wpm));
+    socket.on("opponent-finished", () => setFinished(true));
+    socket.on("opponent-left", () => {
+      alert("🚨 Opponent left the room.");
+      setFinished(true);
+      setTimeout(() => navigate("/dashboard"), 3000);
+    });
 
-  return () => {
-    socket.off("shared-words", handleWords);
-    socket.off("opponent-input");
-    socket.off("opponent-wpm");
-    socket.off("opponent-finished");
-    socket.off("opponent-left");
-  };
-}, [roomId]);
+    return () => {
+      socket.off("shared-words", handleWords);
+      socket.off("opponent-input");
+      socket.off("opponent-wpm");
+      socket.off("opponent-finished");
+      socket.off("opponent-left");
+    };
+  }, [roomId]);
 
   useEffect(() => {
     let timer;
@@ -124,13 +124,12 @@ useEffect(() => {
         {words.map((word, idx) => (
           <span
             key={idx}
-            className={`retro-word ${
-              idx === highlightIndex
+            className={`retro-word ${idx === highlightIndex
                 ? "active-word"
                 : idx < highlightIndex
-                ? "completed-word"
-                : ""
-            }`}
+                  ? "completed-word"
+                  : ""
+              }`}
           >
             {word.split("").map((char, i) => {
               let letterClass = "retro-letter";
@@ -219,7 +218,12 @@ useEffect(() => {
               {renderTypingBox(opponentInput, opponentIndex, true)}
               <div className="input-container">
                 <div className="input-prompt">C:\\TYPING&gt;</div>
-                <div className="opponent-cursor">
+                <div
+                  className="opponent-cursor"
+                  contentEditable={false}
+                  tabIndex={-1}
+                  style={{ pointerEvents: "none", userSelect: "none" }}
+                >
                   {opponentInput}
                   <span className="blinking-cursor">|</span>
                 </div>
@@ -247,8 +251,8 @@ useEffect(() => {
                     {myWPM > opponentWPM
                       ? "🏆 VICTORY!"
                       : myWPM < opponentWPM
-                      ? "💀 DEFEAT"
-                      : "🤝 TIE GAME"}
+                        ? "💀 DEFEAT"
+                        : "🤝 TIE GAME"}
                   </div>
                 )}
               </div>

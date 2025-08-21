@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
@@ -8,80 +7,61 @@ import API from "../services/api";
 import "../style/Login.css";
 
 const Login = () => {
-  const [form, setForm] = useState({ email: "", password: "" });
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  const handleGoogleLogin = () => {
+    signInWithPopup(auth, googleProvider)
+      .then(async (result) => {
+        const { email, displayName } = result.user;
 
-  const handleEmailLogin = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await API.post("/auth/login", form);
-      login(res.data, res.data.token);
-      toast.success("Logged in successfully!");
-      navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
-    } catch (err) {
-      console.error(err);
-      toast.error("Invalid credentials");
-    }
-  };
+        const res = await API.post("/auth/google-login", {
+          email,
+          name: displayName,
+        });
 
-  const handleGoogleLogin = async () => {
-    try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const { email, displayName } = result.user;
-
-      const res = await API.post("/auth/google-login", {
-        email,
-        name: displayName,
+        login(res.data, res.data.token);
+        toast.success("Logged in with Google!");
+        navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
+      })
+      .catch((err) => {
+        console.error("Google login failed:", err);
+        toast.error("Google login failed");
       });
+  };
 
-      login(res.data, res.data.token);
-      toast.success("Logged in with Google!");
-      navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
-    } catch (err) {
-      console.error("Google login failed:", err);
-      toast.error("Google login failed");
-    }
+  const handleGoogleSignup = () => {
+    signInWithPopup(auth, googleProvider)
+      .then(async (result) => {
+        const { email, displayName } = result.user;
+
+        const res = await API.post("/auth/google-signup", {
+          email,
+          name: displayName,
+        });
+
+        login(res.data, res.data.token);
+        toast.success("Signed up with Google!");
+        navigate(res.data.user.isProfileComplete ? "/dashboard" : "/onboarding");
+      })
+      .catch((err) => {
+        console.error("Google signup failed:", err);
+        toast.error("Google signup failed");
+      });
   };
 
   return (
     <div className="login-container">
-      <form onSubmit={handleEmailLogin} className="login-form">
-        <h2 className="login-title">Login</h2>
-        <input
-          name="email"
-          type="email"
-          placeholder="Email"
-          onChange={handleChange}
-          className="login-input"
-          required
-        />
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          onChange={handleChange}
-          className="login-input"
-          required
-        />
-        <button type="submit" className="login-button">
-          Login with Email
-        </button>
-        <div className="divider">OR</div>
-        <button
-          type="button"
-          className="google-button"
-          onClick={handleGoogleLogin}
-        >
-          Continue with Google
-        </button>
-      </form>
+      <button className="overlay-button login-btn" onClick={handleGoogleLogin}>
+        LOGIN WITH GOOGLE
+      </button>
+      <button className="overlay-button signup-btn" onClick={handleGoogleSignup}>
+        SIGNUP WITH GOOGLE
+      </button>
     </div>
   );
 };
 
 export default Login;
+
+

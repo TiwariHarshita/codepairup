@@ -1,69 +1,51 @@
+/* In index.css or global style */
+
+
+
+
 .login-container {
-  min-height: 100vh;
-  background: linear-gradient(to right, #fceabb, #f8b500);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.login-form {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   width: 100%;
-  max-width: 400px;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  height: 100vh;
+  background: url("/images/tryy.png") no-repeat center center;
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+   background-color: #84B4CD; 
+  position: relative;
+  overflow: hidden;
 }
 
-.login-title {
-  font-size: 1.8rem;
-  font-weight: bold;
-  text-align: center;
-  color: #333;
-}
-
-.login-input {
-  padding: 0.8rem 1rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+/* Shared button styles */
+.overlay-button {
+  position: absolute;
+  background-color: #111;
+  color: white;
+  font-family: "Comic Sans MS", cursive, sans-serif;
   font-size: 1rem;
-}
-
-.login-button {
-  padding: 0.8rem;
-  background-color: #22c55e;
-  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 16px;
   border: none;
-  border-radius: 8px;
-  font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s;
-}
-
-.login-button:hover {
-  background-color: #16a34a;
-}
-
-.google-button {
-  padding: 0.8rem;
-  background-color: #ea4335;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.google-button:hover {
-  background-color: #c33d2d;
-}
-
-.divider {
+  width: 220px;
   text-align: center;
-  font-size: 0.9rem;
-  color: #777;
+}
+
+.overlay-button:hover {
+  background-color: #333;
+}
+
+/* Positioning */
+.login-btn {
+  position: absolute;
+  top: 45%;  /* adjust based on figure's hand */
+  left: 68%;
+  transform: translate(-50%, -50%);
+}
+
+.signup-btn {
+  position: absolute;
+  top: 55%;
+  left: 68%;
+  transform: translate(-50%, -50%);
 }

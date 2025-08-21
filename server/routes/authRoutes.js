@@ -6,11 +6,10 @@ import protect from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// Helper function to check if profile is complete
-const isProfileComplete = (user) => !!user.skillLevel && !!user.language;
+const isProfileComplete = (user) =>
+  !!user.skillLevel && Array.isArray(user.preferredLanguages) && user.preferredLanguages.length > 0;
 
-// ✅ 1. Google login/signup
-// server/routes/authRoutes.js
+// 1. Google login/signup
 router.post('/google-login', async (req, res) => {
   const { name, email } = req.body;
 
@@ -25,14 +24,17 @@ router.post('/google-login', async (req, res) => {
       user = await User.create({
         name,
         email,
-        password: '', // dummy for Google users
+        password: '', 
         isProfileComplete: false,
-        isOnline: true
+        isOnline: true,
+        isBusy: false,
+        sessionType : null
       });
     }
     else {
-      // ✅ Update status on login
       user.isOnline = true;
+      user.isBusy=false;
+        user.sessionType= null;
       await user.save();
     }
 
@@ -56,7 +58,7 @@ router.post('/google-login', async (req, res) => {
   }
 });
 
-// ✅ 2. Update user from onboarding form
+// 2. Update user from onboarding form
 router.post('/update-user', async (req, res) => {
   const { formData } = req.body;
 
@@ -90,7 +92,7 @@ router.post('/update-user', async (req, res) => {
   }
 });
 
-// ✅ 3. Refresh user from token
+// 3. Refresh user from token
 router.get('/me', protect, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('-password');

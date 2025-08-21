@@ -1,4 +1,4 @@
-// ✅ Final index.js (Backend - Express + Socket.IO)
+// Final index.js (Backend - Express + Socket.IO)
 
 import express from 'express';
 import http from 'http';
@@ -14,7 +14,7 @@ import judgeRoutes from './routes/judgeRoutes.js';
 import typingRoutes, { sharedWordsMap } from './routes/typingRoutes.js';
 import togetherRoute from './routes/togetherRoutes.js';
 import wordsRoute from './routes/wordsRoute.js';
-
+import userRoutes from './routes/userRoutes.js'
 dotenv.config();
 const app = express();
 
@@ -50,12 +50,11 @@ app.use('/api/match', togetherRoute);
 app.use('/api/judge', judgeRoutes);
 app.use('/api/typing', typingRoutes);
 app.use('/api', wordsRoute);
-
+app.use("/api/users", userRoutes);
 const typingUsers = {}; // Optional
 
-// =====================
-// ✅ Socket.IO Events
-// =====================
+
+//  Socket.IO Events
 io.on('connection', (socket) => {
   console.log('⚡ New client connected:', socket.id);
 

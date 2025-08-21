@@ -3,10 +3,13 @@ import express from 'express';
 import User from '../models/User.js';
 import protect from '../middleware/authMiddleware.js';
 import axios from 'axios';
-import * as cheerio from 'cheerio'; // ✅ Correct syntax for named exports
+import * as cheerio from 'cheerio';
 const router = express.Router();
 import { pairTogetherRoom } from "../controllers/matchControllers.js";
-// 🔁 POST /api/match/pair
+
+
+const waitingUsers = [];
+
 router.post('/pair', protect, async (req, res) => {
   const currentUserId = req.user.id;
 
@@ -14,55 +17,74 @@ router.post('/pair', protect, async (req, res) => {
     const currentUser = await User.findById(currentUserId);
     if (!currentUser) return res.status(404).json({ message: 'User not found' });
 
-    // 🔍 Get online users except current user and previous matches
-    const candidates = await User.find({
-  _id: { $ne: currentUserId },
-  isOnline: true
-});
+    
+    currentUser.isBusy = true;
+    currentUser.sessionType = "code";
+    await currentUser.save();
 
-    if (candidates.length === 0) {
-      return res.status(404).json({ message: 'No available matches at the moment' });
+    
+    const opponent = waitingUsers.find(u => u._id.toString() !== currentUserId);
+
+    if (opponent) {
+     
+      const idx = waitingUsers.findIndex(u => u._id.toString() === opponent._id.toString());
+      if (idx !== -1) waitingUsers.splice(idx, 1);
+
+     
+      const updatedOpponent = await User.findById(opponent._id);
+      if (updatedOpponent) {
+        updatedOpponent.isBusy = true;
+        updatedOpponent.sessionType = "code";
+        await updatedOpponent.save();
+      }
+
+      
+      await User.findByIdAndUpdate(currentUserId, {
+        $addToSet: { lastMatchedUserIds: updatedOpponent._id }
+      });
+      await User.findByIdAndUpdate(updatedOpponent._id, {
+        $addToSet: { lastMatchedUserIds: currentUserId }
+      });
+
+      const sortedIds = [currentUserId, updatedOpponent._id].sort();
+      const roomId = `${sortedIds[0]}-${sortedIds[1]}`;
+
+      return res.status(200).json({
+        message: 'Match found',
+        matchUser: {
+          id: updatedOpponent._id,
+          name: updatedOpponent.name,
+          email: updatedOpponent.email,
+          skillLevel: updatedOpponent.skillLevel,
+          preferredLanguages: updatedOpponent.preferredLanguages,
+          avatar: updatedOpponent.avatar,
+        },
+        roomId,
+      });
     }
 
-    // 🎯 Randomly pick one from candidates
-    const randomIndex = Math.floor(Math.random() * candidates.length);
-    const match = candidates[randomIndex];
+    if (!waitingUsers.some(u => u._id.toString() === currentUserId)) {
+      waitingUsers.push(currentUser);
+      console.log("⏳ Added to waiting room:", currentUser.name);
+    }
 
-    // ♻️ Update lastMatchedUserIds for both
-    await User.findByIdAndUpdate(currentUserId, {
-      $addToSet: { lastMatchedUserIds: match._id }
-    });
-
-    await User.findByIdAndUpdate(match._id, {
-      $addToSet: { lastMatchedUserIds: currentUserId }
-    });
-
-    const sortedIds = [currentUserId, match._id].sort();
-const roomId = `${sortedIds[0]}-${sortedIds[1]}`;
-
-    return res.status(200).json({
-      message: 'Match found',
-      matchUser: {
-        id: match._id,
-        name: match.name,
-        email: match.email,
-        skillLevel: match.skillLevel,
-        language: match.language,
-      },
-      roomId,
-    });
+    return res.status(202).json({ message: 'Waiting for a match...' });
 
   } catch (err) {
-    console.error(err);
+    console.error("❌ Match error:", err);
+
+    await User.findByIdAndUpdate(currentUserId, {
+      isBusy: false,
+      sessionType: null,
+    });
+
     return res.status(500).json({ message: 'Pairing failed', error: err.message });
   }
 });
-router.post("/together", protect, pairTogetherRoom); // ✅ Add this line
+router.post("/together", protect, pairTogetherRoom);
 
 
-// GET /api/match/random-question
-// GET /api/match/random-question?min=800&max=1200
-// GET /api/match/random-question
+
 
 
 router.get("/random-question", async (req, res) => {
@@ -91,16 +113,16 @@ router.get("/random-question", async (req, res) => {
 
     // Step 4: Scrape actual question page
     const htmlRes = await axios.get(url, {
-  headers: {
-    "User-Agent":
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Connection": "keep-alive",
-    "Upgrade-Insecure-Requests": "1",
-    "Cache-Control": "max-age=0"
-  }
-});
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Connection": "keep-alive",
+        "Upgrade-Insecure-Requests": "1",
+        "Cache-Control": "max-age=0"
+      }
+    });
     const $ = cheerio.load(htmlRes.data);
 
     const title = $(".problem-statement .title").first().text();

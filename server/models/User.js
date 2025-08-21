@@ -23,19 +23,9 @@ const userSchema = new mongoose.Schema({
 
   avatar: {
   type: String,
-  default: "", // optional: fallback/default avatar path
+  default: "", 
 },
 
-  skillLevel: {
-    type: String,
-    enum: ['Beginner', 'Intermediate', 'Advanced'],
-    default: null, // not required at Google login
-  },
-
-  language: {
-    type: String,
-    default: null,
-  },
 
   about: {
   type: [String],
@@ -44,7 +34,7 @@ const userSchema = new mongoose.Schema({
 
   preferredLanguages: {
     type: [String],
-    default: [], // ✅ always an array
+    default: [], 
   },
 
   isProfileComplete: {
@@ -52,9 +42,21 @@ const userSchema = new mongoose.Schema({
     default: false,
   },
 
-  streak: {
+ currentStreak: {
     type: Number,
     default: 0,
+  },
+  longestStreak: {
+    type: Number,
+    default: 0,
+  },
+  lastLoginDate: {
+    type: String, 
+    default: null,
+  },
+  pairedDates: {
+    type: [String], 
+    default: [],
   },
 
   rating: {
@@ -72,10 +74,34 @@ const userSchema = new mongoose.Schema({
     default: false,
   },
 
+  isBusy: {
+    type: Boolean,
+    default: false,
+  },
+
+  sessionType: {
+    type: [String],
+    enum: ["typing", "code"], 
+    default: null 
+  },
+
   lastMatchedUserIds: {
     type: [String],
     default: [],
   },
+  streakUpdatedToday: {
+  type: Boolean,
+  default: false,
+},
+
+profile: {
+    vibePlaylist: String,
+    techStack: String,
+    learningFocus: String,
+    funFact: String,
+    aestheticImages: [String], // base64 images
+  },
+
 }, {
   timestamps: true,
 });

@@ -7,10 +7,9 @@ import protect from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-export const sharedWordsMap = new Map(); // roomId => words[]
-export const roomMap = new Map();        // userId => roomId
-const waitingUsers = [];                 // unmatched users queue
-
+export const sharedWordsMap = new Map(); 
+export const roomMap = new Map();        
+const waitingUsers = [];                 
 const fetchWords = async (count = 50) => {
   const res = await axios.get(`https://random-word-api.vercel.app/api?words=${count}`);
   return res.data;
@@ -23,7 +22,10 @@ router.post("/pair", protect, async (req, res) => {
     const currentUser = await User.findById(currentUserId);
     if (!currentUser) return res.status(404).json({ message: "User not found" });
 
-    // Check if user already has a room
+    currentUser.isBusy = true;
+    currentUser.sessionType = "typing";
+    await currentUser.save();
+
     if (roomMap.has(currentUserId)) {
       const existingRoomId = roomMap.get(currentUserId);
       const words = sharedWordsMap.get(existingRoomId) || [];
@@ -34,13 +36,19 @@ router.post("/pair", protect, async (req, res) => {
       const opponentId = opponentEntry?.[0];
       const opponent = opponentId ? await User.findById(opponentId) : null;
 
+      if (opponent) {
+        opponent.isBusy = true;
+        opponent.sessionType = "typing";
+        await opponent.save();
+      }
+
+
       return res.status(200).json({
         message: "Rejoined existing room",
         roomId: existingRoomId,
         matchUser: opponent ? {
           id: opponent._id,
           name: opponent.name,
-          language: opponent.language,
           skillLevel: opponent.skillLevel,
         } : null,
         words,
@@ -58,6 +66,15 @@ router.post("/pair", protect, async (req, res) => {
       roomMap.set(currentUserId, roomId);
       roomMap.set(opponent._id.toString(), roomId);
 
+       const updatedOpponent = await User.findById(opponent._id);
+      if (updatedOpponent) {
+        updatedOpponent.isBusy = true;
+        updatedOpponent.sessionType = "typing";
+        await updatedOpponent.save();
+      }
+
+       await currentUser.save();
+
       const idx = waitingUsers.findIndex(u => u._id.toString() === opponent._id.toString());
       if (idx !== -1) waitingUsers.splice(idx, 1);
 
@@ -67,13 +84,12 @@ router.post("/pair", protect, async (req, res) => {
         matchUser: {
           id: opponent._id,
           name: opponent.name,
-          language: opponent.language,
           skillLevel: opponent.skillLevel,
         },
         words,
       });
     } else {
-      // No match, add to queue
+     
       if (!waitingUsers.some(u => u._id.toString() === currentUserId)) {
         waitingUsers.push(currentUser);
         console.log("⏳ User", currentUser.name, "added to waiting queue");
@@ -82,6 +98,10 @@ router.post("/pair", protect, async (req, res) => {
     }
   } catch (err) {
     console.error("❌ Match error:", err);
+    await User.findByIdAndUpdate(currentUserId, {
+      isBusy: false,
+      sessionType: null,
+    });
     return res.status(500).json({ message: "Server error" });
   }
 });

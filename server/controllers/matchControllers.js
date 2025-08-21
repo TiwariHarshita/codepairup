@@ -1,4 +1,4 @@
-// server/controllers/matchController.js
+//controllers/matchController.js
 import User from "../models/User.js";
 import fs from "fs/promises";
 

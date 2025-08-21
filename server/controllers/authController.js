@@ -1,7 +1,6 @@
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 
-// GOOGLE LOGIN
 export const googleLogin = async (req, res) => {
   const { name, email, avatar } = req.body;
 
@@ -10,12 +9,12 @@ export const googleLogin = async (req, res) => {
   let user = await User.findOne({ email });
 
   if (!user) {
-    // Create new user if not found
+   
     user = await User.create({
       name,
       email,
       avatar,
-      password: "", // No password for Google login
+      password: "", 
     });
   }
 

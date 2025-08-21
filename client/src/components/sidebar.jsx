@@ -9,12 +9,12 @@ import {
   MessageCircle,
 } from "lucide-react";
 import "../style/Sidebar.css";
-import { useAuth } from "../context/AuthContext"; // ✅ Import useAuth
+import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 const Sidebar = ({ className }) => {
-  const { user } = useAuth(); // ✅ Access user
+  const { user } = useAuth(); 
   const navigate = useNavigate();
   const getInitial = (name) => {
     return name && typeof name === "string" ? name.charAt(0).toUpperCase() : "U";
@@ -67,7 +67,15 @@ const Sidebar = ({ className }) => {
         <div className="user-info">
           <div className="user-avatar">
             {user?.avatar ? (
-              <img src={user.avatar} alt="User Avatar" className="avatar-image" />
+              <img  onClick={() => navigate("/profile")}
+  src={
+    user.avatar.startsWith("http")
+      ? user.avatar
+      : `${import.meta.env.VITE_API_URL || "http://localhost:5173"}${user.avatar}`
+  }
+  alt="User Avatar"
+  className="avatar-image"
+/>
             ) : (
               getInitial(user?.name)
             )}

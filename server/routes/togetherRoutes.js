@@ -15,6 +15,6 @@ router.get("/random-question", (req, res) => {
   } catch (err) {
     res.status(500).json({ message: "Failed to load question" });
   }
-});
+});  
 
 export default router;

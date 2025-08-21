@@ -12,6 +12,7 @@ import TypingPair from "./pages/TypingPair";  // ✅ Typing Pairing Page
 import TogetherMatch from "./pages/Together"; // ✅ Coding Pairing Page
 import TogetherRoom from "./pages/TogetherRoom";   // ✅ Collaborative Room
 import { useAuth } from "./context/AuthContext";
+import  ProfilePage from './components/Profile';    
 // import { MathJaxContext } from 'better-react-mathjax';
 
 // const config = {
@@ -105,6 +106,7 @@ const App = () => {
           path="/leaderboard"
           element={user ? <Leaderboard /> : <Navigate to="/login" />}
         />
+        <Route path="/profile" element={<ProfilePage />} />
       </Routes>
     </Router>
     // </MathJaxContext>

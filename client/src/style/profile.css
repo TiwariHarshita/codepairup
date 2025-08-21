@@ -1,0 +1,381 @@
+/* Profile Page Styles */
+.profile-container {
+  min-height: 100vh;
+  background-color: #f5f2e8;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Book Container */
+.book-wrapper {
+  position: relative;
+  max-width: 96rem;
+  width: 100%;
+}
+
+.book-spine {
+  position: absolute;
+  left: -1rem;
+  top: 0;
+  bottom: 0;
+  width: 2rem;
+  background-color: #8b4513;
+  border-radius: 0.5rem 0 0 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transform: skewY(-1deg);
+}
+
+.book-pages {
+  background-color: #f4f1e8;
+  border-radius: 0 0.5rem 0.5rem 0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #a0522d;
+}
+
+.book-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 50rem;
+}
+
+@media (min-width: 1024px) {
+  .book-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Left Page Styles */
+.left-page {
+  padding: 2rem;
+  border-right: 1px dashed #d2b48c;
+}
+
+.page-content {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.header-section {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header-subtitle {
+  font-size: 0.875rem;
+  color: #654321;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.header-title {
+  font-size: 2.25rem;
+  font-weight: bold;
+  color: #654321;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.header-divider {
+  border-bottom: 2px dotted #654321;
+  margin-bottom: 1rem;
+}
+
+.header-description {
+  font-size: 0.875rem;
+  color: #654321;
+  letter-spacing: 0.2em;
+}
+
+/* Photo Section */
+.photo-section {
+  margin-bottom: 1.5rem;
+}
+
+.photo-container {
+  width: 6rem;
+  height: 8rem;
+  margin: 0 auto 1rem auto;
+  border: 2px solid #654321;
+  background-color: #e6ddc4;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-icon {
+  width: 2rem;
+  height: 2rem;
+  color: #654321;
+}
+
+.photo-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.camera-icon {
+  position: absolute;
+  bottom: 0.25rem;
+  right: 0.25rem;
+}
+
+.camera {
+  width: 1rem;
+  height: 1rem;
+  color: #654321;
+}
+
+/* Form Fields */
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-label {
+  color: #654321;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.field-container {
+  border-bottom: 1px dotted #654321;
+}
+
+.field-input {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  height: 2rem;
+  color: #654321;
+  outline: none;
+  box-shadow: none;
+}
+
+.field-input:focus {
+    outline: none;
+  box-shadow: none;
+}
+
+/* Swatch Section */
+.swatch-section {
+  margin-top: 1.5rem;
+}
+
+.swatch-label {
+  font-size: 0.75rem;
+  color: #654321;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.swatch-color {
+  width: 100%;
+  height: 2rem;
+  background-color: #d2691e;
+  border: 1px solid #654321;
+}
+
+.swatch-description {
+  font-size: 0.75rem;
+  color: #654321;
+  margin-top: 0.25rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+/* Right Page Styles */
+.right-page {
+  padding: 2rem;
+}
+
+.aesthetic-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.aesthetic-subtitle {
+  font-size: 0.875rem;
+  color: #654321;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.aesthetic-number {
+  text-align: right;
+  color: #654321;
+  font-weight: bold;
+}
+
+/* Aesthetic Images Grid */
+.aesthetic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.aesthetic-item {
+  position: relative;
+}
+
+.aesthetic-container {
+  aspect-ratio: 1;
+  border: 2px solid #654321;
+  background-color: #e6ddc4;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.aesthetic-container:hover {
+  background-color: #d2691e;
+}
+
+.aesthetic-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aesthetic-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-icon {
+  width: 2rem;
+  height: 2rem;
+  color: #654321;
+  transition: color 0.3s ease;
+}
+
+.aesthetic-container:hover .upload-icon {
+  color: #f4f1e8;
+}
+
+.aesthetic-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.stamp-decoration {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: #d2691e;
+  border: 1px solid #654321;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: #654321;
+  border-radius: 50%;
+}
+
+/* Stamp Decorations */
+.stamp-decorations {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stamp-wrapper {
+  text-align: center;
+}
+
+.stamp {
+  display: inline-block;
+  border: 2px solid;
+  padding: 0.5rem 1rem;
+}
+
+.special-delivery {
+  border-color: #d2691e;
+  background-color: rgba(210, 105, 30, 0.2);
+  transform: rotate(3deg);
+}
+
+.vintage-aesthetic {
+  border-color: #654321;
+  background-color: #e6ddc4;
+  transform: rotate(-2deg);
+}
+
+.stamp-text {
+  font-size: 0.75rem;
+  color: #654321;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+/* Binding Holes */
+.binding-hole {
+  position: absolute;
+  left: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: #8b7d6b;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.binding-hole-1 {
+  top: 25%;
+}
+
+.binding-hole-2 {
+  top: 50%;
+}
+
+.binding-hole-3 {
+  top: 75%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1023px) {
+  .left-page {
+    border-right: none;
+    border-bottom: 1px dashed #d2b48c;
+  }
+}

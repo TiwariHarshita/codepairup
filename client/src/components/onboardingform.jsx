@@ -12,7 +12,7 @@ import { useToast } from "../hooks/use-toast";
 import "../style/UserIntroForm.css";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import API from "../services/api"; // ✅ use your backend
+import API from "../services/api"; 
 
 const questions = [
   {
@@ -24,7 +24,7 @@ const questions = [
     placeholder: "Enter your full name",
   },
   {
-    label: "Your skill level",
+    label: "Where you at on your coding arc?",
     name: "skillLevel",
     type: "select",
     icon: Code,
@@ -37,7 +37,7 @@ const questions = [
     },
   },
   {
-    label: "Preferred language",
+    label: "Preferred coding language",
     name: "language",
     type: "text",
     icon: Brackets,
@@ -64,7 +64,7 @@ const questions = [
     icon: Heart,
     optional: true,
     comment: () => `const interests = [...yourInterests]; // Compiled! ✨`,
-    placeholder: "Web development, AI, Design...",
+    placeholder: "Who you are when you're not in a merge conflict",
   },
 
   {
@@ -152,13 +152,13 @@ const UserIntroForm = () => {
 
       toast({
         title: "// Success: Profile initialized!",
-        description: "Ready to start coding your journey!",
+        description: "Ready to start your journey!",
       });
 
       localStorage.setItem("user", JSON.stringify(res.data.user));
-      await API.post("/auth/update-user", { formData }); // sends form info
+      await API.post("/auth/update-user", { formData }); 
 
-      await refreshUserData(); // pulls latest info from backend
+      await refreshUserData(); 
       navigate("/dashboard");
     } catch (err) {
       console.error("Failed to save onboarding data", err);

@@ -1,12 +1,21 @@
-# React + Vite
+# CodePairUp – Real-Time Coding and Typing Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**GitHub:** [https://github.com/TiwariHarshita/codepairup](https://github.com/TiwariHarshita/codepairup)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Overview
 
-## Expanding the ESLint configuration
+CodePairUp is a real-time 1v1 platform for coding and typing challenges, designed to enhance collaboration, practice, and competitive skills among developers.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Key Features
+
+- **Real-Time Collaborative Coding:** Work together in a shared IDE using Monaco Editor and WebSocket.
+- **Typing Race Challenges:** Compete in live typing tests with WPM tracking and automatic winner detection.
+- **Code Execution Integration:** Run code in multiple languages using the Judge0 API.
+- **Dynamic Matchmaking:** Pair users for coding or typing sessions based on preferences and performance.
+- **User Authentication:** Secure login using Google OAuth.
+- **Session Tracking & Analytics:** Monitor performance across coding and typing sessions.
+- **Optimized Performance:** Sub-5ms latency ensures smooth, real-time interaction across global users.
