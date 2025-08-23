@@ -31,8 +31,8 @@ Users can sign in with Google or email. After login, they fill out a short onboa
 
 After onboarding, users are redirected to the dashboard, which shows pairing options, streaks, and leaderboards.  
 
-![Dashboard Main](readmeimages/dasboard1.png)  
-![Dashboard Secondary](readmeimages/dasboard2.png)  
+![Dashboard Main](readmeimages/dashboard1.png)  
+![Dashboard Secondary](readmeimages/dashboard2.png)  
 *Dashboard view with match options and stats*  
 
 ---
@@ -48,10 +48,9 @@ CodePairUp also features a **real-time typing challenge** where two matched user
 *User matched with opponent*  
 
 ![Typing Room](readmeimages/typingroom.png)  
-![Typing Progress 1](readmeimages/t1.png)  
-![Typing Progress 2](readmeimages/t2.png)  
-![Typing Progress 3](readmeimages/t3.png)  
-![Typing Progress 4](readmeimages/t4.png)  
+![Typing Progress 1](readmeimages/t2.png)  
+![Typing Progress 2](readmeimages/t3.png)  
+![Typing Progress 3](readmeimages/t4.png)  
 *Typing challenge interface with live progress*  
 
 ---
